@@ -2,11 +2,16 @@ name: Plugin Security Scan
 
 on: [push, pull_request]
 
+permissions:
+  contents: read
+
 jobs:
   scan:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: hashgraph-online/ai-plugin-scanner-action@78d338c518f97752337b34ca132126c6e78a91d3 # v1
         with:
           plugin_dir: "."
